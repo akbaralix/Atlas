@@ -67,7 +67,8 @@ const uz: Dictionary = {
     notifications: "Bildirishnomalar",
   },
   landing: {
-    heroImageAlt: "Naqshli mato rulonining yaqindan koʻrinishi",
+    heroImageAlt: "Ulgurji savdoga tayyor taxlangan jinsi matolar",
+    heroSideImageAlt: "Ilgichda osilgan kiyim namunalari",
     factoryImageAlt: "Toʻqimachilik fabrikasida tikuv mashinalarida ishlayotgan tikuvchilar",
     eyebrow: "B2B toʻqimachilik marketpleysi",
     heroTitle: "Toʻqimachilik biznesingizni jahon bozoriga olib chiqing.",

@@ -29,7 +29,8 @@ import { getI18n } from "@/lib/i18n/server";
 import { absoluteUrl, pageMetadata, SITE_NAME } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1771098206650-81d713e2e2b9?auto=format&fit=crop&w=2000&q=80";
+const HERO_IMAGE = "https://images.unsplash.com/photo-1604176354204-9268737828e4?auto=format&fit=crop&w=1600&q=80";
+const HERO_SIDE_IMAGE = "https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?auto=format&fit=crop&w=900&q=80";
 const FACTORY_IMAGE = "https://images.unsplash.com/photo-1742280924174-02fce8662acb?auto=format&fit=crop&w=1400&q=80";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -129,38 +130,87 @@ export default async function LandingPage() {
             </ul>
           </div>
 
-          {/* Product preview */}
+          {/* Product preview: bento of textile photography + workflow cards */}
           <div className="relative mx-auto mt-14 max-w-6xl sm:mt-20">
-            <div className="absolute inset-x-[8%] -top-6 bottom-10 rounded-full bg-primary/25 blur-3xl" aria-hidden />
-            <div className="relative rounded-[28px] border border-white/70 bg-white/60 p-2 shadow-overlay ring-1 ring-navy/5 backdrop-blur sm:p-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] sm:aspect-[16/8]">
-                <Image src={HERO_IMAGE} alt={t.landing.heroImageAlt} fill preload sizes="(min-width: 1280px) 1150px, 100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/70 via-navy/10 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/25 via-transparent to-transparent mix-blend-multiply" />
-                <p className="sr-only">{t.landing.heroPreviewLabel}</p>
+            <div className="absolute inset-x-[10%] -top-8 bottom-6 rounded-full bg-primary/20 blur-3xl" aria-hidden />
+            <div className="absolute -left-10 top-1/3 hidden size-40 rounded-full bg-primary-2/25 blur-3xl lg:block" aria-hidden />
+            <p className="sr-only">{t.landing.heroPreviewLabel}</p>
+
+            <div className="relative grid gap-2 rounded-[30px] border border-white/80 bg-white/55 p-2 shadow-overlay ring-1 ring-navy/5 backdrop-blur-xl sm:gap-3 sm:p-3 lg:grid-cols-[1.65fr_1fr]">
+              {/* Main photo */}
+              <figure className="group relative aspect-[4/3] overflow-hidden rounded-[22px] bg-surface-2 sm:aspect-[16/10] lg:aspect-auto lg:min-h-[460px]">
+                <Image
+                  src={HERO_IMAGE}
+                  alt={t.landing.heroImageAlt}
+                  fill
+                  preload
+                  sizes="(min-width: 1280px) 700px, (min-width: 1024px) 60vw, 100vw"
+                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-navy/5 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-transparent" />
 
                 <PreviewCard
-                  className="left-4 top-4 sm:left-8 sm:top-8"
+                  className="left-3 top-3 motion-safe:animate-float sm:left-6 sm:top-6"
                   icon={ClipboardList}
                   tone="info"
                   title={t.landing.previewRfq}
                   detail={t.landing.previewRfqDetail}
                 />
                 <PreviewCard
-                  className="right-4 top-1/2 hidden -translate-y-1/2 sm:right-8 sm:block"
+                  className="bottom-3 right-3 motion-safe:animate-float-slow sm:bottom-6 sm:right-6 lg:hidden"
                   icon={CheckCircle2}
                   tone="success"
                   title={t.landing.previewQuote}
                   detail={t.landing.previewQuoteDetail}
                   progress
                 />
-                <PreviewCard
-                  className="bottom-4 left-4 sm:bottom-8 sm:left-[18%]"
-                  icon={Handshake}
-                  tone="primary"
-                  title={t.landing.previewCustomer}
-                  detail={t.landing.previewCustomerDetail}
-                />
+                <div className="absolute bottom-6 left-6 hidden items-center gap-2 rounded-full border border-white/25 bg-white/10 py-1.5 pl-1.5 pr-3.5 text-xs font-medium text-white backdrop-blur-md lg:inline-flex" aria-hidden>
+                  <span className="bg-brand flex size-6 items-center justify-center rounded-full">
+                    <LayoutGrid className="size-3.5" />
+                  </span>
+                  {t.landing.value1Title}
+                </div>
+              </figure>
+
+              {/* Side column (desktop) */}
+              <div className="hidden gap-3 lg:grid lg:grid-rows-[1fr_auto]">
+                <figure className="group relative overflow-hidden rounded-[22px] bg-surface-2">
+                  <Image
+                    src={HERO_SIDE_IMAGE}
+                    alt={t.landing.heroSideImageAlt}
+                    fill
+                    loading="eager"
+                    sizes="400px"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" />
+                  <PreviewCard
+                    className="inset-x-4 bottom-4 w-auto motion-safe:animate-float-slow sm:w-auto"
+                    icon={Handshake}
+                    tone="primary"
+                    title={t.landing.previewCustomer}
+                    detail={t.landing.previewCustomerDetail}
+                  />
+                </figure>
+
+                <div className="relative overflow-hidden rounded-[22px] border border-border bg-white p-5 shadow-card" aria-hidden>
+                  <div className="bg-dots pointer-events-none absolute -right-6 -top-6 size-32 opacity-70 [mask-image:radial-gradient(circle,black,transparent_70%)]" />
+                  <div className="relative flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success">
+                      <CheckCircle2 className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-foreground">{t.landing.previewQuote}</p>
+                      <p className="truncate text-xs text-muted">{t.landing.previewQuoteDetail}</p>
+                    </div>
+                  </div>
+                  <div className="relative mt-4 flex items-center gap-1.5">
+                    {[1, 1, 1, 0, 0].map((on, i) => (
+                      <span key={i} className={cn("h-2 flex-1 rounded-full", on ? "bg-brand" : "bg-surface-2")} />
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

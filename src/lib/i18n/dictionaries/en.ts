@@ -65,7 +65,8 @@ const en = {
     notifications: "Notifications",
   },
   landing: {
-    heroImageAlt: "Close-up of a roll of patterned textile fabric",
+    heroImageAlt: "Stacks of folded denim fabric ready for wholesale",
+    heroSideImageAlt: "Clothing samples hanging on a rack",
     factoryImageAlt: "Garment workers at sewing machines in a textile factory",
     eyebrow: "B2B textile marketplace",
     heroTitle: "Take Your Textile Business to the Global Market.",
