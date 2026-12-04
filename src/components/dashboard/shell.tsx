@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, LogOut, Menu, Settings, X } from "lucide-react";
+import { Bell, LogOut, Menu, MessageSquare, Settings, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -50,6 +50,8 @@ export function DashboardShell({
     setMobileOpen(false);
   }
   const groups = dashboardNav(user.role, t, badges);
+  // The messages page has no page header (the chat uses the full height), so its title sits in the top bar.
+  const topBarTitle = pathname === "/dashboard/messages" || pathname.startsWith("/dashboard/messages/") ? t.messages.title : null;
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -127,6 +129,14 @@ export function DashboardShell({
           >
             <Menu className="size-5" />
           </button>
+          {topBarTitle && (
+            <p className="flex min-w-0 items-center gap-2.5 text-[15px] font-semibold text-foreground">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                <MessageSquare className="size-4" aria-hidden />
+              </span>
+              <span className="truncate">{topBarTitle}</span>
+            </p>
+          )}
           <div className="ml-auto flex items-center gap-1">
             <LanguageSwitcher compact />
             <NotificationsMenu notifications={notifications} />

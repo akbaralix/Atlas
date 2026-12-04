@@ -663,7 +663,6 @@ const uz: Dictionary = {
   },
   messages: {
     title: "Xabarlar",
-    subtitle: "Xaridorlar va yetkazib beruvchilar oʻrtasidagi yozishmalar.",
     empty: "Hozircha suhbatlar yoʻq",
     emptyDescBuyer: "Suhbat boshlash uchun mahsulot yoki yetkazib beruvchi sahifasidan bogʻlaning.",
     emptyDescSupplier: "Suhbatlar xaridorlar sizga yozganda yoki CRM dagi mijoz yozuvidan boshlanadi.",

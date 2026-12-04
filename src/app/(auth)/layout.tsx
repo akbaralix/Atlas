@@ -25,7 +25,8 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         </main>
         <p className="text-center text-xs text-subtle">{t.common.tagline}</p>
       </div>
-      <aside className="relative hidden overflow-hidden bg-navy lg:block">
+      {/* Pinned to the viewport on desktop: only the form column scrolls. */}
+      <aside className="relative hidden overflow-hidden bg-navy lg:sticky lg:top-0 lg:block lg:h-dvh lg:self-start">
         <Image src={PANEL_IMAGE} alt="" fill loading="eager" sizes="50vw" className="object-cover opacity-35" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-primary/30" />
         <div className="pointer-events-none absolute -right-24 top-1/4 size-96 rounded-full bg-primary/40 blur-3xl" aria-hidden />

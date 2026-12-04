@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChatThread } from "@/components/dashboard/messages/chat-thread";
 import { Card } from "@/components/ui/card";
-import { Avatar, EmptyState, PageHeader } from "@/components/ui/misc";
+import { Avatar, EmptyState } from "@/components/ui/misc";
 import { requireUser } from "@/lib/auth";
 import { countryName, formatRelative } from "@/lib/i18n/format";
 import { getDictionary, getI18n } from "@/lib/i18n/server";
@@ -66,13 +66,13 @@ export default async function MessagesPage({ searchParams }: PageProps<"/dashboa
 
   return (
     <>
-      <PageHeader title={t.messages.title} description={t.messages.subtitle} className={cn(selected && "hidden md:flex")} />
+      <h1 className="sr-only">{t.messages.title}</h1>
       {conversations.length === 0 ? (
         <Card>
           <EmptyState icon={MessageSquare} title={t.messages.empty} description={isSupplier ? t.messages.emptyDescSupplier : t.messages.emptyDescBuyer} />
         </Card>
       ) : (
-        <Card className="grid h-[calc(100dvh-11rem)] min-h-[480px] overflow-hidden md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr]">
+        <Card className="grid h-[calc(100dvh-7rem)] min-h-[480px] sm:h-[calc(100dvh-8rem)] overflow-hidden md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr]">
           <ul className={cn("min-h-0 divide-y divide-border overflow-y-auto border-border scrollbar-thin md:border-r", selected && "hidden md:block")}>
             {conversations.map((c) => {
               const cp = counterpart(c);

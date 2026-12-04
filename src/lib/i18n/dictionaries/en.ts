@@ -661,7 +661,6 @@ const en = {
   },
   messages: {
     title: "Messages",
-    subtitle: "Conversations between buyers and suppliers.",
     empty: "No conversations yet",
     emptyDescBuyer: "Contact a supplier from a product or supplier page to start a conversation.",
     emptyDescSupplier: "Conversations start when buyers contact you, or from a customer record in your CRM.",
