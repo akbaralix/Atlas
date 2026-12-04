@@ -1,0 +1,21 @@
+Implement comprehensive technical and on-page SEO for the Atlas B2B textile marketplace.
+
+Requirements:
+1. Optimize the entire Next.js application for Google Search.
+2. Add unique SEO titles and meta descriptions to every public page.
+3. Implement dynamic metadata for product and supplier detail pages.
+4. Generate sitemap.xml and robots.txt.
+5. Add canonical URLs and Open Graph metadata.
+6. Implement multilingual SEO for Uzbek, Russian, and English using correct hreflang tags and language-specific URLs.
+7. Add appropriate structured data (JSON-LD) for the organization, products, and breadcrumbs where applicable. Only use accurate, verifiable information.
+8. Optimize images with descriptive alt text and Next.js Image.
+9. Ensure public marketplace, product, and supplier pages are crawlable and render meaningful HTML.
+10. Prevent private dashboards, authentication pages, and user-specific content from being indexed.
+11. Ensure the production domain is configurable through environment variables.
+12. Optimize Core Web Vitals, page speed, mobile usability, and accessibility.
+13. Do not use fake reviews, fake ratings, keyword stuffing, or misleading SEO techniques.
+14. Run the production build and fix all errors.
+
+The primary SEO goal is to help Atlas rank for relevant searches related to Uzbekistan textile manufacturers, textile suppliers, wholesale fabrics, and international B2B textile trade.
+
+Do not promise or claim guaranteed first-place Google rankings.

@@ -1,0 +1,38 @@
+## Error Type
+Build Error
+
+## Error Message
+Module not found: Can't resolve './ru'
+
+## Build Output
+./src/lib/i18n/dictionaries/index.ts:6:13
+Error: Module not found: Can't resolve './ru'
+  4 | const loaders: Record<Locale, () => Promise<Dictionary>> = {
+  5 |   en: () => import("./en").then((m) => m.default),
+> 6 |   ru: () => import("./ru").then((m) => m.default),
+    |             ^^^^^^^^^^^^^^
+  7 |   uz: () => import("./uz").then((m) => m.default),
+  8 | };
+  9 |
+
+Import traces:
+  Server Component:
+    ./src/lib/i18n/dictionaries/index.ts
+    ./src/lib/i18n/server.ts
+    ./src/app/layout.tsx
+
+  Client Component Browser:
+    ./src/lib/i18n/dictionaries/index.ts [Client Component Browser]
+    ./src/lib/i18n/provider.tsx [Client Component Browser]
+    ./src/lib/i18n/provider.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/lib/i18n/dictionaries/index.ts [Client Component SSR]
+    ./src/lib/i18n/provider.tsx [Client Component SSR]
+    ./src/lib/i18n/provider.tsx [Server Component]
+    ./src/app/layout.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+Next.js version: 16.5.0 (Turbopack)

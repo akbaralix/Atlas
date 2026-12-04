@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------------
+   ATLAS design tokens
+   Cool neutral surfaces, deep indigo text, electric blue-violet accent (#2203FC).
+----------------------------------------------------------------------------- */
+:root {
+  --background: #ffffff;
+  --foreground: #0d0b26;
+  --surface: #f8f8fc;
+  --surface-2: #f1f0f8;
+  --muted: #5c5e74;
+  --subtle: #8b8ca3;
+  --border: #e6e5f0;
+  --border-strong: #d5d3e4;
+  --ring: #6a56fd;
+
+  --primary: #2203fc;
+  --primary-hover: #1a02c9;
+  --primary-soft: #f1efff;
+  --primary-foreground: #ffffff;
+  --primary-2: #7b5cff; /* gradient partner */
+
+  --navy: #0d0b26;
+  --navy-2: #1c1945;
+
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-2: var(--primary-2);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans:
+    var(--font-poppins), system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+
+  --shadow-xs: 0 1px 2px 0 rgb(13 11 38 / 0.04);
+  --shadow-card:
+    0 1px 2px 0 rgb(13 11 38 / 0.04), 0 1px 3px 0 rgb(13 11 38 / 0.05);
+  --shadow-elevated:
+    0 4px 12px -2px rgb(13 11 38 / 0.08), 0 2px 4px -2px rgb(13 11 38 / 0.05);
+  --shadow-glow: 0 8px 24px -6px rgb(34 3 252 / 0.35), 0 2px 6px -2px rgb(34 3 252 / 0.25);
+  --shadow-overlay:
+    0 24px 48px -12px rgb(13 11 38 / 0.18), 0 8px 16px -8px rgb(13 11 38 / 0.08);
+
+  --animate-fade-in: fade-in 160ms ease-out;
+  --animate-scale-in: scale-in 160ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: rgb(34 3 252 / 0.14);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@layer utilities {
+  /* Brand gradient fill (buttons, icon tiles, accents). */
+  .bg-brand {
+    background-image: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
+  }
+  /* Headline text with a subtle dark-to-brand fade. */
+  .text-gradient {
+    background-image: linear-gradient(180deg, var(--foreground) 35%, color-mix(in oklab, var(--primary) 70%, var(--foreground)) 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-brand {
+    background-image: linear-gradient(90deg, var(--primary), var(--primary-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Soft brand light at the top of a section. */
+  .bg-glow {
+    background-image:
+      radial-gradient(55% 60% at 50% 0%, rgb(34 3 252 / 0.14), transparent 70%),
+      radial-gradient(35% 40% at 85% 10%, rgb(123 92 255 / 0.12), transparent 70%),
+      radial-gradient(30% 35% at 12% 18%, rgb(34 3 252 / 0.08), transparent 70%);
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgb(13 11 38 / 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(13 11 38 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(13 11 38 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
