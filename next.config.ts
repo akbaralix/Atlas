@@ -21,6 +21,12 @@ const indexingAllowed =
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Reuse already visited pages in the browser instead of asking the server
+    // again on every navigation (seconds). Server actions that call
+    // revalidatePath, and router.refresh(), still drop this cache immediately.
+    staleTimes: { dynamic: 60, static: 300 },
+  },
   async headers() {
     if (!indexingAllowed) return [{ source: "/:path*", headers: [NOINDEX] }];
     return PRIVATE_PATHS.map((source) => ({ source, headers: [NOINDEX] }));
