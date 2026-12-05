@@ -322,11 +322,6 @@ const uz: Dictionary = {
     onboardingTitle: "Yana bir qadam",
     onboardingSubtitle: "ATLAS dan qanday foydalanishingizni tanlang. Keyin buni oʻzgartirib boʻlmaydi.",
     continue: "Davom etish",
-    demoTitle: "Demo akkauntlar",
-    demoDesc: "Barcha demo akkauntlar paroli: AtlasDemo2026!",
-    demoSupplier: "Demo ishlab chiqaruvchi",
-    demoBuyer: "Demo xaridor",
-    useDemo: "Tanlash",
     panelTitle: "Toʻqimachilik savdosi uchun B2B ish maydoni",
     panelPoints: [
       "Tartibli RFQ va takliflar",

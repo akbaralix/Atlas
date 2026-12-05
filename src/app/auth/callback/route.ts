@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured } from "@/lib/env";
+import { requestOrigin } from "@/lib/request-origin";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/utils";
 
@@ -10,12 +11,13 @@ import { safeNext } from "@/lib/utils";
  */
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
+  const origin = requestOrigin(request);
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type") as EmailOtpType | null;
   const next = safeNext(url.searchParams.get("next"));
   const role = url.searchParams.get("role");
-  const fail = (reason: string) => NextResponse.redirect(new URL(`/login?error=${reason}`, url.origin));
+  const fail = (reason: string) => NextResponse.redirect(new URL(`/login?error=${reason}`, origin));
 
   if (!isSupabaseConfigured()) return fail("config");
   if (url.searchParams.get("error")) return fail("oauth");
@@ -52,7 +54,7 @@ export async function GET(request: NextRequest) {
     if (!error) profile.role = role;
   }
   if (!profile.role) {
-    return NextResponse.redirect(new URL(`/onboarding?next=${encodeURIComponent(next)}`, url.origin));
+    return NextResponse.redirect(new URL(`/onboarding?next=${encodeURIComponent(next)}`, origin));
   }
-  return NextResponse.redirect(new URL(next, url.origin));
+  return NextResponse.redirect(new URL(next, origin));
 }

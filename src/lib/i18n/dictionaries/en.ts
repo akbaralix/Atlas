@@ -320,11 +320,6 @@ const en = {
     onboardingTitle: "One more step",
     onboardingSubtitle: "Tell us how you will use ATLAS. This can’t be changed later.",
     continue: "Continue",
-    demoTitle: "Demo accounts",
-    demoDesc: "Password for all demo accounts: AtlasDemo2026!",
-    demoSupplier: "Demo manufacturer",
-    demoBuyer: "Demo buyer",
-    useDemo: "Use",
     panelTitle: "The B2B workspace for textile trade",
     panelPoints: [
       "Structured RFQs and quotations",

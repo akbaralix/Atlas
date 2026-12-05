@@ -30,7 +30,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           {errorText}
         </Notice>
       )}
-      <LoginForm next={next} showDemo={isSupabaseConfigured()} />
+      <LoginForm next={next} />
     </>
   );
 }

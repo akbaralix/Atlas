@@ -322,11 +322,6 @@ const ru: Dictionary = {
     onboardingTitle: "Ещё один шаг",
     onboardingSubtitle: "Расскажите, как вы будете использовать ATLAS. Позже это изменить нельзя.",
     continue: "Продолжить",
-    demoTitle: "Демо-аккаунты",
-    demoDesc: "Пароль для всех демо-аккаунтов: AtlasDemo2026!",
-    demoSupplier: "Демо-производитель",
-    demoBuyer: "Демо-покупатель",
-    useDemo: "Выбрать",
     panelTitle: "B2B-пространство для торговли текстилем",
     panelPoints: [
       "Структурированные RFQ и предложения",
