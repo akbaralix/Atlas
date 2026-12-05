@@ -111,7 +111,7 @@ export function FavoriteButton({
         });
       }}
     >
-      <Heart className={cn(saved && "fill-danger text-danger")} aria-hidden />
+      <Heart key={String(saved)} className={cn(saved && "animate-pop fill-danger text-danger")} aria-hidden />
       {!iconOnly && label}
     </Button>
   );

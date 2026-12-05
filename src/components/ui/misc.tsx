@@ -69,7 +69,7 @@ export function Avatar({
         className={cn("relative inline-block shrink-0 overflow-hidden border border-border bg-white", radius, className)}
         style={{ width: size, height: size }}
       >
-        <Image src={src} alt={name ?? ""} fill sizes={`${size}px`} className="object-contain p-0.5" unoptimized={!isOptimizableImage(src)} />
+        <Image src={src} alt={name ?? ""} fill sizes={`${size}px`} className="object-cover" unoptimized={!isOptimizableImage(src)} />
       </span>
     );
   }

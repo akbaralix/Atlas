@@ -75,7 +75,7 @@ export async function BuyerOverview({ session, t, locale }: { session: AuthedSes
           </Button>
         }
       />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label={t.dash.stats.totalInquiries} value={formatNumber(rfqCount.count ?? 0, locale)} icon={ClipboardList} href="/dashboard/inquiries" />
         <StatCard label={t.dash.stats.receivedQuotations} value={formatNumber(quoteCount.count ?? 0, locale)} icon={FileText} href="/dashboard/quotations" />
         <StatCard label={t.dash.stats.activeOrders} value={formatNumber(activeOrders.count ?? 0, locale)} icon={ShoppingCart} href="/dashboard/orders" />

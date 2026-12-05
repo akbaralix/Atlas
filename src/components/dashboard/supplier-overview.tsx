@@ -98,7 +98,7 @@ export async function SupplierOverview({ session, t, locale }: { session: Authed
   return (
     <>
       {header}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard label={t.dash.stats.totalProducts} value={formatNumber(productRows.length, locale)} hint={interpolate(t.dash.stats.published, { count: productRows.filter((p) => p.status === "published").length })} icon={Package} href="/dashboard/products" />
         <StatCard label={t.dash.stats.activeInquiries} value={formatNumber(activeInquiries, locale)} icon={ClipboardList} href="/dashboard/inquiries" />
         <StatCard label={t.dash.stats.pendingQuotations} value={formatNumber(awaitingReply, locale)} icon={FileClock} href="/dashboard/inquiries?status=pending" />

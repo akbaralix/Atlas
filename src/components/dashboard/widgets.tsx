@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 export function StatCard({ label, value, hint, icon: Icon, href }: { label: string; value: string | number; hint?: string; icon: LucideIcon; href?: string }) {
   const body = (
-    <Card className={cn("h-full p-5 transition-all duration-300", href && "hover:-translate-y-0.5 hover:border-primary/20 hover:shadow-elevated")}>
+    <Card className={cn("h-full p-5 transition-all duration-500 ease-spring", href && "hover:-translate-y-1 hover:border-primary/20 hover:shadow-elevated")}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] font-medium text-muted">{label}</p>
         <span className="flex size-9 items-center justify-center rounded-xl bg-primary-soft text-primary">
@@ -62,7 +62,7 @@ export function MonthlyBars({ data, locale }: { data: { month: string; count: nu
         <div key={d.month} className="flex flex-1 flex-col items-center gap-2">
           <span className="text-xs font-medium tabular-nums text-foreground">{d.count || ""}</span>
           <div className="flex h-28 w-full items-end">
-            <div className="w-full bg-brand rounded-t-md" style={{ height: `${Math.max(d.count ? 6 : 2, (d.count / max) * 100)}%`, opacity: d.count ? 1 : 0.25 }} />
+            <div className="w-full origin-bottom animate-grow bg-brand rounded-t-md" style={{ height: `${Math.max(d.count ? 6 : 2, (d.count / max) * 100)}%`, opacity: d.count ? 1 : 0.25 }} />
           </div>
           <span className="text-xs capitalize text-subtle">{new Intl.DateTimeFormat(locale, { month: "short" }).format(new Date(`${d.month}-15T12:00:00Z`))}</span>
         </div>

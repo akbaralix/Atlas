@@ -124,7 +124,7 @@ export default async function MarketplacePage({ searchParams }: PageProps<"/mark
               ))}
             </div>
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {products.map((p, i) => (
                 <ProductCard key={p.id} product={p} t={t} locale={locale} priority={i < 3} />
               ))}

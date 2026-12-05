@@ -14,7 +14,7 @@ import { interpolate } from "@/lib/utils";
 export function SupplierCard({ supplier, t, locale }: { supplier: SupplierSummary; t: Dictionary; locale: Locale }) {
   const href = localizePath(`/suppliers/${supplier.id}`, locale);
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-elevated">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-500 ease-spring hover:-translate-y-1 hover:border-primary/20 hover:shadow-elevated">
       <div className="relative h-28 overflow-hidden bg-gradient-to-br from-primary/20 via-primary-2/15 to-primary-soft">
         {!supplier.cover_image && <div className="bg-dots absolute inset-0 opacity-60" aria-hidden />}
         {supplier.cover_image && (

@@ -223,14 +223,14 @@ export default async function LandingPage() {
       {/* VALUE PROPOSITION (bento) ------------------------------------------ */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <SectionHeading eyebrow={t.landing.valueEyebrow} title={t.landing.valueTitle} subtitle={t.landing.valueSubtitle} center />
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
+        <div className="stagger mt-14 grid gap-4 md:grid-cols-3">
           {values.map((v, i) => {
             const wide = i === 0 || i === 3;
             return (
               <div
                 key={v.title}
                 className={cn(
-                  "group relative overflow-hidden rounded-3xl border border-border bg-white p-7 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-elevated sm:p-8",
+                  "group relative overflow-hidden rounded-3xl border border-border bg-white p-7 shadow-card transition-all duration-500 ease-spring hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-elevated sm:p-8",
                   wide && "md:col-span-2",
                 )}
               >
@@ -299,7 +299,7 @@ export default async function LandingPage() {
           </div>
         ) : (
           <>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((p) => (
                 <ProductCard key={p.id} product={p} t={t} locale={locale} />
               ))}
@@ -321,7 +321,7 @@ export default async function LandingPage() {
                 </Link>
               </Button>
             </div>
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="stagger mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {suppliers.map((s) => (
                 <SupplierCard key={s.id} supplier={s} t={t} locale={locale} />
               ))}

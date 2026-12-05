@@ -30,7 +30,7 @@ export function ProductCard({
 
   if (variant === "list") {
     return (
-      <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-300 hover:border-primary/20 hover:shadow-elevated sm:flex-row">
+      <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-card transition-all duration-500 ease-spring hover:border-primary/20 hover:shadow-elevated sm:flex-row">
         <Link href={href} className="relative block aspect-[4/3] shrink-0 overflow-hidden bg-surface sm:aspect-auto sm:w-64" tabIndex={-1} aria-hidden>
           <ProductImage src={cover} alt={product.title} sizes="(min-width: 640px) 256px, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" noImageLabel={t.product.noImage} />
           {product.is_demo && <SampleBadge label={t.common.sample} className="absolute left-3 top-3" />}
@@ -56,7 +56,7 @@ export function ProductCard({
   }
 
   return (
-    <article className="group flex flex-col rounded-2xl border border-border bg-white p-2 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-elevated">
+    <article className="group flex flex-col rounded-2xl border border-border bg-white p-2 shadow-card transition-all duration-500 ease-spring hover:-translate-y-1 hover:border-primary/20 hover:shadow-elevated">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-surface" tabIndex={-1} aria-hidden>
         <ProductImage
           src={cover}

@@ -137,7 +137,7 @@ export function ChatThread({
             <div key={m.id}>
               {showDay && <p className="my-3 text-center text-xs font-medium text-subtle">{formatDate(m.created_at, locale)}</p>}
               <div className={cn("flex", mine ? "justify-end" : "justify-start")}>
-                <div className={cn("max-w-[80%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-xs", mine ? "rounded-br-md bg-primary text-white" : "rounded-bl-md border border-border bg-white text-foreground")}>
+                <div className={cn("max-w-[80%] animate-pop rounded-2xl px-3.5 py-2 text-sm leading-relaxed shadow-xs", mine ? "origin-bottom-right rounded-br-md bg-primary text-white" : "origin-bottom-left rounded-bl-md border border-border bg-white text-foreground")}>
                   <p className="whitespace-pre-line [overflow-wrap:anywhere]">{m.body}</p>
                   <p className={cn("mt-0.5 text-right text-[11px]", mine ? "text-white/70" : "text-subtle")}>{formatTime(m.created_at, locale)}</p>
                 </div>

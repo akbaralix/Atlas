@@ -98,7 +98,7 @@ export function SiteHeader({ isAuthed }: { isAuthed: boolean }) {
         </div>
       </div>
       {open && (
-        <div id="mobile-nav" className="border-t border-border bg-white px-4 pb-6 pt-3 lg:hidden">
+        <div id="mobile-nav" className="animate-drop border-t border-border bg-white px-4 pb-6 pt-3 lg:hidden">
           <nav className="flex flex-col" aria-label="Mobile">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className="rounded-md px-2 py-2.5 text-[15px] font-medium text-foreground hover:bg-surface">

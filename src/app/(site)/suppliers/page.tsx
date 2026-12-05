@@ -66,7 +66,7 @@ export default async function SuppliersPage({ searchParams }: PageProps<"/suppli
           <EmptyState icon={Building2} title={t.suppliers.noResults} description={t.suppliers.noResultsDesc} />
         </div>
       ) : (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {suppliers.map((s) => (
             <SupplierCard key={s.id} supplier={s} t={t} locale={locale} />
           ))}

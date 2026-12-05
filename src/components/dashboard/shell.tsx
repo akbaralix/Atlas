@@ -80,14 +80,14 @@ export function DashboardShell({
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-colors",
+                        "flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13.5px] font-medium transition-all duration-300 ease-spring active:scale-[0.96]",
                         active ? "bg-white text-primary shadow-xs ring-1 ring-primary/15" : "text-muted hover:bg-white/70 hover:text-foreground",
                       )}
                     >
                       <item.icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-subtle")} aria-hidden />
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.badge ? (
-                        <span className="rounded-full bg-primary px-1.5 py-px text-[11px] font-semibold tabular-nums text-white">{item.badge}</span>
+                        <span key={item.badge} className="animate-pop rounded-full bg-primary px-1.5 py-px text-[11px] font-semibold tabular-nums text-white">{item.badge}</span>
                       ) : null}
                     </Link>
                   </li>
@@ -105,8 +105,8 @@ export function DashboardShell({
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-surface lg:block">{sidebar}</aside>
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-navy/40" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-border bg-surface shadow-overlay">
+          <div className="absolute inset-0 animate-fade-in bg-navy/40" onClick={() => setMobileOpen(false)} />
+          <aside className="drawer-bleed absolute inset-y-0 left-0 w-72 animate-drawer max-w-[85vw] border-r border-border bg-surface shadow-overlay">
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
@@ -165,7 +165,7 @@ function NotificationsMenu({ notifications }: { notifications: Notification[] })
     <DropdownMenu>
       <DropdownMenuTrigger className="relative rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-foreground data-[state=open]:bg-surface-2" aria-label={t.nav.notifications}>
         <Bell className="size-[18px]" aria-hidden />
-        {unread > 0 && <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-danger ring-2 ring-white" aria-hidden />}
+        {unread > 0 && <span className="absolute right-1.5 top-1.5 size-2 animate-pop rounded-full bg-danger ring-2 ring-white" aria-hidden />}
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-80 p-0">
         <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">

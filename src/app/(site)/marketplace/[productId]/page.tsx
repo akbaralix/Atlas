@@ -245,7 +245,7 @@ export default async function ProductPage({ params }: PageProps<"/marketplace/[p
       {related.length > 0 && (
         <section className="mt-16 border-t border-border pt-10">
           <h2 className="text-lg font-semibold text-foreground">{t.product.related}</h2>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="stagger mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} t={t} locale={locale} />
             ))}

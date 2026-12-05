@@ -41,7 +41,7 @@ export default async function SavedPage() {
           />
         </Card>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="stagger grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} t={t} locale={locale} />
           ))}
